@@ -1,3 +1,34 @@
+* [Team Details](#Team-Details)
+* [Objectives](#Objectives)
+* [Features](#Features)
+* [Steps](#Steps)
+* [Youtube Video](#Youtube-Video)
+* [Configuration](#Configuration)
+* [Limitations](#Limitations)
+* [References](#References)
+
+# Team Details
+<table>
+    <tr>
+        <th>Student</th>
+        <th>Email</th>
+        <th>Github ID</th>
+        <th>Class ID</th>
+    </tr>
+    <tr>
+        <td>Jonathan Wolfe</td>
+        <td>jawhf4@mail.umkc.edu</td>
+        <td>JAWolfe04</td>
+        <td>28</td>
+    </tr>
+    <tr>
+        <td>Bill Yerkes</td>
+        <td>wy2n6@mail.umkc.edu</td>
+        <td>BillYerkes</td>
+        <td>31</td>
+    </tr>
+</table>
+
 # Objectives
 In this lab, the objectives are:
 * Create a single page application using bootstrap framework
@@ -19,6 +50,8 @@ In this lab, the objectives are:
 * Javascript, JQuery and Ajax is used to implement dynamic content
 
 # Steps
+
+# Youtube Video
 
 # Configuration
 There are no configurations in this lab
