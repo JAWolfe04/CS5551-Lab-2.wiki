@@ -1,3 +1,4 @@
+# Objectives
 In this lab, the objectives are:
 * Create a single page application using bootstrap framework
 * The page should have two text fields that takes state code for example: MO or city name: Kansas City.
