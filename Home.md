@@ -140,9 +140,12 @@ $.get("http://api.openweathermap.org/data/2.5/weather?zip=" + zipcode +
 ### Displays the current weather of the entered city with sky conditions description and icon, temperature, Feels like temperature, humidity and wind all in imperial units.
 ```javascript
 ```
+![Current Weather Display](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/KCMO%20Current.png)
 ### Displays bar graph depicting the current temperatures and weather condition icon and time for each 3 hour interval over the next 24 hours
 ```javascript
 ```
+![Forecast Display](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/KCMO%20Forecast.png)
+![Full App Display](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/KCMO%20Result%20Full.png)
 ### A new search can be initiated by entering a new city and clicking search
 Clicking the search button again, starts another API call without refreshing the page and redraws the canvas. If the contents of the input texts are changed to another valid city like New York, NY, the weather for New York will be displayed.
 ![New York Weather](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/NY%20Result%20Full.png)
