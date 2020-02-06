@@ -52,14 +52,14 @@ In this lab, the objectives are:
 # Steps
 
 # Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/nzFcxE82W30/0.jpg)](https://www.youtube.com/watch?v=nzFcxE82W30)
 
 # Configuration
 There are no configurations in this lab
 
 # Limitations
 The limitations of this Weather Application are:
-* The objectives requested using city and state to retrieve weather info; however, the API only allows for city name and country code. Therefore, the application uses only city name and country code.
-* Only retrieves weather for the first matching city
+* The application will only return weather from cities in the US
 * Only retrieves forecast over the next 24 hours in 3 hour increments
 
 # References
