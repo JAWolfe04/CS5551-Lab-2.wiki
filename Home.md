@@ -117,9 +117,35 @@ function createWeatherDisplay() {
         .done(function(){
 ```
 ### Utilizes https://openweathermap.org/api to retrieve weather information
+After a zip code for the entered city is found, it is passed into the weather API to retrieve the current weather and forecast for the next 24 hours and functions are called for drawing the current weather to the canvas and draw the forecast.
+```javascript
+$.get("http://api.openweathermap.org/data/2.5/weather?zip=" + zipcode +
+    ",US&units=imperial&APPID=fc52e8acb25601f279518cf1b7df54fc",
+    function( data ) {
+        graphStart = drawCurrentWeather(canvas, data);
+    }, "json" )
+    .fail(errorAlert)
+    .done(function(){
+        //Load and draw next 24 hour forecast
+        $.get("http://api.openweathermap.org/data/2.5/forecast?zip=" + zipcode +
+            ",US&units=imperial&APPID=fc52e8acb25601f279518cf1b7df54fc",
+            function( data ) {
+                drawForecast(canvas, data.list, graphStart);
+            }, "json" )
+            //Error check in the event the connection is lost between
+            // making the second api call or another unexpected error
+            .fail(errorAlert);
+    });
+```
 ### Displays the current weather of the entered city with sky conditions description and icon, temperature, Feels like temperature, humidity and wind all in imperial units.
+```javascript
+```
 ### Displays bar graph depicting the current temperatures and weather condition icon and time for each 3 hour interval over the next 24 hours
+```javascript
+```
 ### A new search can be initiated by entering a new city and clicking search
+Clicking the search button again, starts another API call without refreshing the page and redraws the canvas. If the contents of the input texts are changed to another valid city like New York, NY, the weather for New York will be displayed.
+![New York Weather](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/NY%20Result%20Full.png)
 ### Returns error message "Unable to connect" if the app cannot connect to the API
 When the APIs throws an error, the errorAlert function checks if the error is due to a lack of connection and returns the appropriate error message.
 ```javascript
@@ -130,7 +156,7 @@ function errorAlert(xhr) {
 ![Disconnected Attempt](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/Disconnected%20Attempt.png)
 
 ### Returns error message "Unable to find entered city" if the entered city is not found in the API
-If the connection was successful but an error is still thrown, then it is assumed that it was due being unable to find the city as the code above implements.
+If the connection was successful but an error is still thrown, then it is assumed that it was due to being unable to find the city as the code above implements.
 ![Unable to find city](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/Invalid%20Input.png)
 
 # Youtube Video
