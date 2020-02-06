@@ -53,13 +53,85 @@ In this lab, the objectives are:
 
 # Steps
 ### Has text input boxes and search button to search for the weather of a city
+To utilize bootstrap and jquery, the libraries are downloaded from a Content Devlivery Network. In addition, the javascripts are stored in a separate file and linked in the head.
+```html
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">`
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>`
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>`
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>`
+<script src="js/jsFunctions.js"></script>
+```
+The body of the HTML doc creates the text fields and button. In addition, these inputs are formatted using Bootstrap classes. These controls are called in the javascripts to provide the dynamic content.
+```html
+<body>
+    <div class="container pt-3">
+        <h1 class="text-center">Weather App</h1>
+
+        <p class="pt-2">Please enter the desired city name and state two letter
+            abbreviation to retrieve the weather for that area.</p>
+
+        <!--Dividing the inputs and weather into rows provides better resizing-->
+        <div class="row form-inline">
+            <label for="city" class="pr-2">City</label>
+            <input type="text" class="form-control mr-2" id="city" placeholder="City"></input>
+            <label for="state" class="pr-2">State</label>
+            <input type="text" class="form-control mr-2" id="state" placeholder="State"></input>
+            <button type="button" class="btn btn-primary" id="searchBtn">Search</button>
+        </div>
+        <div class="row">
+            <!--Canvas will be resized and drawn at runtime showing the weather for the location-->
+            <canvas class="mt-4" id="weatherCanvas"></canvas>
+        </div>
+    </div>
+</body>
+```
+This code creates the following display and controls.
+![Begin Weather App](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/Start%20Page.png)
 ### Utilizes http://www.zipcodeapi.com to retrieve a list of zip codes for the city and state combination then the first zip code is passed into the weather API
+After the document is fully loaded, an event is attached to the search button to trigger the dynamic content.
+```javascript
+$(function(){
+    $("#searchBtn").click(createWeatherDisplay);
+});
+```
+After the search button is clicked the createWeatherDisplay function is called and the canvas is initialized and the zip codes are looked up from the API. The values of the 2 text fields are passed to the API and a list of zip codes are returned, where the first zip code is stored and passed to the weather app later. If the API fails, an error is thrown and a function for error handling is called.
+```javascript
+function createWeatherDisplay() {
+    // Init Variables
+    let zipcode = 0;
+    let canvas = document.getElementById("weatherCanvas");
+    let graphStart = 0;
+
+    //Resize canvas
+    let canvasWidth = 800;
+    let canvasHeight = 525;
+    canvas.setAttribute("width", canvasWidth.toString());
+    canvas.setAttribute("height", canvasHeight.toString());
+
+    $.get("http://www.zipcodeapi.com/rest/js-nug0wEQ89nSjXIoOJ1FG6VJFf2j7u30ZQUC5MlwdDj9DKHz8FBXiw9sPmk2uJW7r/city-zips.json/"
+        + $("#city").val() + "/" + $("#state").val(),
+        function( data ) {
+            zipcode = data.zip_codes[0];
+        }, "json" )
+        .fail(errorAlert)
+        .done(function(){
+```
 ### Utilizes https://openweathermap.org/api to retrieve weather information
 ### Displays the current weather of the entered city with sky conditions description and icon, temperature, Feels like temperature, humidity and wind all in imperial units.
 ### Displays bar graph depicting the current temperatures and weather condition icon and time for each 3 hour interval over the next 24 hours
 ### A new search can be initiated by entering a new city and clicking search
 ### Returns error message "Unable to connect" if the app cannot connect to the API
+When the APIs throws an error, the errorAlert function checks if the error is due to a lack of connection and returns the appropriate error message.
+```javascript
+function errorAlert(xhr) {
+    alert(xhr.readyState == 4 ? "Unable to find entered city" : "Unable to connect");
+}
+```
+![Disconnected Attempt](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/Disconnected%20Attempt.png)
+
 ### Returns error message "Unable to find entered city" if the entered city is not found in the API
+If the connection was successful but an error is still thrown, then it is assumed that it was due being unable to find the city as the code above implements.
+![Unable to find city](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/Invalid%20Input.png)
 
 # Youtube Video
 [![Video Demonstration](https://img.youtube.com/vi/nzFcxE82W30/0.jpg)](https://www.youtube.com/watch?v=nzFcxE82W30)
