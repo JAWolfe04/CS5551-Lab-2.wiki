@@ -193,9 +193,68 @@ return leftBottom > rightBottom ? leftBottom : rightBottom;
 The resulting display of the drawCurrentWeather function is shown below.
 ![Current Weather Display](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/KCMO%20Current.png)
 ### Displays bar graph depicting the current temperatures and weather condition icon and time for each 3 hour interval over the next 24 hours
+The first section of the drawForecast function sets the variables that are used to determine the position of the elements to the canvas and get the canvas context. The variables determine the spacing between each 3 hour segment info horizontally (hourlyWidthSpace); the placement, height and width of each bar in the bar graph (graphBottomY, graphMargins, barLeft and barRight); the position of the time text vertically (timeBottomY); and the temperature and icon placement for each time segment vertically(hourlyTempY).
 ```javascript
+let context = canvas.getContext("2d");
+let hourlyWidthSpace = 100;
+let graphBottomY = canvas.height - 100;
+let timeBottomY = canvas.height - 75;
+let hourlyTempY = canvas.height;
+let graphMargins = 25;
+let barLeft = 13;
+let barRight = barLeft + 25;
 ```
+The next section calculates the minimum and maximum heights of the bars in the bar graph and the multiplier to scale each temperature within the graph.
+```javascript
+let tempArray = [];
+for (let i = 0; i < 8; ++i)
+    tempArray.push(parseFloat(hourly[i].main.temp).toFixed(0));
+let lowestTemp = Math.min(...tempArray);
+//tempMulti is the percent of the graph's height that each temp is multiplied
+let tempMulti = (graphTopY + 10 + graphMargins) / (Math.max(...tempArray) - lowestTemp);
+```
+The last sections loop through the next 8 3 hour segments and draw the obtained info to the canvas.
+The first section of the loop draws a bar for the temperature for that 3 hour segment. The color of the bar is determined by the temperature, if the temperature is below 45 degrees then it is blue, otherwise it is orange.
+```javascript
+let hourTemp = tempArray[i];
+let barHeight = (hourTemp - lowestTemp) * tempMulti;
+// From the bottom of the graph, remove the minimum margin
+// then remove the bar height to find the top of each bar
+let hourTempTop = (graphBottomY - graphMargins) - barHeight;
+context.beginPath();
+context.moveTo((i * hourlyWidthSpace) + barLeft, graphBottomY);
+context.lineTo((i * hourlyWidthSpace) + barLeft, hourTempTop);
+context.lineTo((i * hourlyWidthSpace) + barRight, hourTempTop);
+context.lineTo((i * hourlyWidthSpace) + barRight, graphBottomY);
+context.closePath();
+context.stroke();
+//Using 45 as a midpoint for temperature where less than 45 degrees is cold/blue
+//and above is warm/orange
+context.fillStyle = hourTemp > 45 ? "rgb(255, 150, 0)" : "rgb(0, 150, 255)";
+context.fill();
+```
+The last section draws the time, weather icon and temperature for each 3 hour segment. The fill color must be set back to black otherwise the text will be the color of its corresponding bar.
+```javascript
+//Return text to default black color
+context.fillStyle = "black";
+
+//Time in the json is in unix epoch in seconds and must be converted to milliseconds
+let hourTime = new Date(parseInt(hourly[i].dt) * 1000);
+context.font = "25px Arial";
+context.fillText(hourTime.toLocaleString("en-US",
+    {hour:'numeric', hour12:true}), i * hourlyWidthSpace, timeBottomY);
+
+let hourWeatherImg = new Image();
+hourWeatherImg.src = "https://openweathermap.org/img/wn/" + hourly[i].weather[0].icon + ".png";
+hourWeatherImg.onload = function() { context.drawImage(hourWeatherImg,
+    i * hourlyWidthSpace, timeBottomY); };
+
+context.fillText(hourTemp + "°F", i * hourlyWidthSpace, hourlyTempY);
+```
+The display of the drawForecast function is shown below.
 ![Forecast Display](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/KCMO%20Forecast.png)
+
+The full application is shown below.
 ![Full App Display](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/KCMO%20Result%20Full.png)
 ### A new search can be initiated by entering a new city and clicking search
 Clicking the search button again, starts another API call without refreshing the page and redraws the canvas. If the contents of the input texts are changed to another valid city like New York, NY, the weather for New York will be displayed.
