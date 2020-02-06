@@ -138,8 +138,59 @@ $.get("http://api.openweathermap.org/data/2.5/weather?zip=" + zipcode +
     });
 ```
 ### Displays the current weather of the entered city with sky conditions description and icon, temperature, Feels like temperature, humidity and wind all in imperial units.
+Once the current weather information is retrieved, it is drawn onto the canvas by calling the drawCurrentWeather function. The first section of the function initialized the variables that determine the positioning of items onto the canvas and retrieves the context of the canvas. 
 ```javascript
+let locFontSize = 35;
+let tempFontSize = 50;
+let defaultFontSize = 25;
+let iconHalfSize = 50;
+let rightColX = 500;
+let spaceSize = 5;
+let topMargin = 10;
+let secondRowY = locFontSize + tempFontSize + topMargin;
+let secRowSecColY = locFontSize + defaultFontSize + topMargin;
+let thirdRowY = secondRowY + defaultFontSize + spaceSize;
+let context = canvas.getContext("2d");
 ```
+The next segment of the function displays the name and state of the displayed weather info. The name of the city is obtained from the json returned from the API, but the state name must be used from the user input because the weather json does not contain the state info.
+```javascript
+context.font = locFontSize +"px Arial";
+context.fillText(curWeather.name + ", " + $("#state").val(), 0, locFontSize);
+```
+Next, the icon of the current weather and the text of the current temperature in Fahrenheit are drawn to the canvas. The image is retrieved from openweathermap.org using the info from the returned json. Once the image is obtained, the image and temperature are drawn. The placement of the image required adjusting to place the center of the image where it is expected to be.
+```javascript
+let curWeatherImg = new Image();
+curWeatherImg.src = "https://openweathermap.org/img/wn/" + curWeather.weather[0].icon + "@2x.png";
+curWeatherImg.onload = function() {
+   // Tweaked image position for it to look centered
+   context.drawImage(curWeatherImg, -15, secondRowY - iconHalfSize - 20);
+
+   context.font = tempFontSize + "px Arial";
+   context.fillText(parseFloat(curWeather.main.temp).toFixed(0) + "°F",
+        curWeatherImg.width, secondRowY);
+}
+```
+The description of the sky, wind-chill, humidity and wind speed are the next elements to be drawn onto the canvas.
+```javascript
+context.font = defaultFontSize + "px Arial";
+context.fillText(curWeather.weather[0].main, 5, thirdRowY);
+
+context.fillText("Feels like " + parseFloat(curWeather.main.feels_like).toFixed(0)
+   + "°F", rightColX, secRowSecColY);
+
+context.fillText("Humidity " + curWeather.main.humidity + "%", rightColX,
+   secRowSecColY + defaultFontSize + spaceSize);
+
+context.fillText("Wind " + parseFloat(curWeather.wind.speed).toFixed(0) +
+   " mph", rightColX, secRowSecColY + (defaultFontSize +  spaceSize) * 2);
+```
+Finally, the last section of this function returns the position of lowest point of text to determine where the graph can begin. Since the last sections are displayed in 2 independent columns, the lowest of the two must be returned.
+```javascript
+let leftBottom = thirdRowY;
+let rightBottom = secRowSecColY + (defaultFontSize +  spaceSize) * 2;
+return leftBottom > rightBottom ? leftBottom : rightBottom;
+```
+The resulting display of the drawCurrentWeather function is shown below.
 ![Current Weather Display](https://github.com/JAWolfe04/CS5551-Lab-2/blob/master/documentation/KCMO%20Current.png)
 ### Displays bar graph depicting the current temperatures and weather condition icon and time for each 3 hour interval over the next 24 hours
 ```javascript
